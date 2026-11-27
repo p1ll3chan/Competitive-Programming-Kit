@@ -58,7 +58,10 @@ void solve() {
     for (int i = 0; i < n; i++) {
         bool all_x = true;
         for (int j = 0; j < m; j++)
-            if (s[i][j] != 'x') { all_x = false; break; }
+            if (s[i][j] != 'x') {
+                 all_x = false; 
+                 break; 
+                }
         if (all_x) {
             cout << "Faucet " << i + 1 << "\n";
             return;
@@ -67,7 +70,10 @@ void solve() {
     for (int j = 0; j < m; j++) {
         bool all_x = true;
         for (int i = 0; i < n; i++)
-            if (s[i][j] != 'x') { all_x = false; break; }
+            if (s[i][j] != 'x') { 
+                all_x = false; 
+                break; 
+            }
         if (all_x) {
             cout << "Drain " << j + 1 << "\n";
             return;
