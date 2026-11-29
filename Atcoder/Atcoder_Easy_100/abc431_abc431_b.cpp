@@ -1,5 +1,5 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
-#include &lt;set&gt;
+#include <bits/stdc++.h>
+#include <set>
 using namespace std;
 
 
@@ -9,31 +9,31 @@ using namespace std;
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vi vector<int>
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;YES&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;NO&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
-#define fp(i, a, b) for (int i = (a); i &lt; (b); &#43;&#43;i)
+#define fp(i, a, b) for (int i = (a); i < (b); ++i)
 
-bool binarySearch1(vi &amp;v,int &amp;x){
+bool binarySearch1(vi &v,int &x){
     int n=v.size();
     int left=0;
     int right=n-1;
-    while(left&lt;=right){
-        int mid=left&#43;(right-left)/2;
+    while(left<=right){
+        int mid=left+(right-left)/2;
         if(v[mid]==x){
             return true;
-        }else if(v[mid]&lt;x){
-            left=mid&#43;1;
+        }else if(v[mid]<x){
+            left=mid+1;
         }else{
             right=mid-1;
         }
@@ -43,12 +43,12 @@ bool binarySearch1(vi &amp;v,int &amp;x){
 
 
 
-// bool binarySearch1(std::set&lt;long long int&gt;&amp; s, const long long x) { 
+// bool binarySearch1(std::set<long long int>& s, const long long x) { 
 //     auto it = s.lower_bound(x);
-//     if (it != s.end() &amp;&amp; *it == x) return true; 
+//     if (it != s.end() && *it == x) return true; 
 
 //     while (s.find(x, std::prev(it)) == prev(s.end()) || 
-//           (*std::prev(it) &gt; x != s.end())) {    
+//           (*std::prev(it) > x != s.end())) {    
 //         --it;                             
 //     } 
     
@@ -56,22 +56,22 @@ bool binarySearch1(vi &amp;v,int &amp;x){
 // }
 
 void solve() {
-    int sum;cin&gt;&gt;sum;
-    int n;cin &gt;&gt; n;
+    int sum;cin>>sum;
+    int n;cin >> n;
     vi v(n);
     readVec(v, n);
     // Your logic here
-    int q;cin&gt;&gt;q;
+    int q;cin>>q;
     vi v1;
-    for (int i = 0; i &lt; q; i&#43;&#43;)
+    for (int i = 0; i < q; i++)
     {
-        int n;cin&gt;&gt;n;
+        int n;cin>>n;
         if(binarySearch1(v1,v[n-1])){
             sum-=v[n-1];
-            cout&lt;&lt;sum&lt;&lt;&#34; &#34;&lt;&lt;&#34;-&#34;&lt;&lt;&#34; &#34;&lt;&lt;v[n-1]&lt;&lt;endl;
+            cout<<sum<<" "<<"-"<<" "<<v[n-1]<<endl;
         }else{
-            sum&#43;=v[n-1];
-            cout&lt;&lt;sum&lt;&lt;&#34; &#34;&lt;&lt;v[n-1]&lt;&lt;endl;
+            sum+=v[n-1];
+            cout<<sum<<" "<<v[n-1]<<endl;
         }
         v1.pb(v[n-1]);
         
@@ -80,28 +80,28 @@ void solve() {
 
 void solve1(){
 
-    int sum; cin &gt;&gt; sum;
-    int n; cin &gt;&gt; n;
+    int sum; cin >> sum;
+    int n; cin >> n;
     vi w(n);
     readVec(w, n);
 
-    int q; cin &gt;&gt; q;
-    vector&lt;bool&gt; attached(n, false);
+    int q; cin >> q;
+    vector<bool> attached(n, false);
 
     while (q--) {
         int p; 
-        cin &gt;&gt; p; 
+        cin >> p; 
         p--; // convert to 0-index
 
         if (attached[p]) {
             sum -= w[p];
             attached[p] = false;
         } else {
-            sum &#43;= w[p];
+            sum += w[p];
             attached[p] = true;
         }
 
-        cout &lt;&lt; sum &lt;&lt; &#34;\n&#34;;
+        cout << sum << "\n";
     }
 
 
@@ -109,7 +109,7 @@ void solve1(){
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

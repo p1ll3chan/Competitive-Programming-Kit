@@ -1,0 +1,18 @@
+# Build outputs
+*.out
+*.o
+*.exe
+a.out
+/test_cases_gen/gen
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor state
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+.vscode/
+.idea/
+
+# .cph/ is not ignored yet: its .prob files hold sample tests.

@@ -1,4 +1,4 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 // Macros
@@ -8,81 +8,81 @@ using namespace std;
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vi vector<int>
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;YES&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;NO&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
 
 // Debugging
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
 
 // Input macros
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
 
 // Output macros
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
 
 // Matrix Macros
-#define create2D(v, n, m) vector&lt;vector&lt;int&gt;&gt; v(n, vector&lt;int&gt;(m))
-#define create3D(v, n, m, k) vector&lt;vector&lt;vector&lt;int&gt;&gt;&gt; v(n, vector&lt;vector&lt;int&gt;&gt;(m, vector&lt;int&gt;(k)))
+#define create2D(v, n, m) vector<vector<int>> v(n, vector<int>(m))
+#define create3D(v, n, m, k) vector<vector<vector<int>>> v(n, vector<vector<int>>(m, vector<int>(k)))
 
 
 
-bool allEqual(const vector&lt;int&gt;&amp; v) {
-    for (int i = 1; i &lt; v.size(); i&#43;&#43;) {
+bool allEqual(const vector<int>& v) {
+    for (int i = 1; i < v.size(); i++) {
         if (v[i] != v[0]) return false;
     }
     return true;
 }
 
-int sum_all(vi &amp;v) {
+int sum_all(vi &v) {
     return accumulate(all(v), 0);
 }
 
-int max_val(const vector&lt;int&gt;&amp; v) {
+int max_val(const vector<int>& v) {
     return *max_element(all(v));
 }
 
-int min_val(const vector&lt;int&gt;&amp; v) {
+int min_val(const vector<int>& v) {
     return *min_element(all(v));
 }
 
-string oddEven(int i, const string &amp;s1, const string &amp;s2) {
-    return (i &amp; 1) ? s1 : s2;
+string oddEven(int i, const string &s1, const string &s2) {
+    return (i & 1) ? s1 : s2;
 }
 
-vector&lt;int&gt; getDigits(int n) {
-    vector&lt;int&gt; digits;
+vector<int> getDigits(int n) {
+    vector<int> digits;
     string s = to_string(n);
     for (char c : s)
-        digits.pb(c - &#39;0&#39;);
+        digits.pb(c - '0');
     return digits;
 }
 
 // Solve function
 void solve() {
-    string s;cin&gt;&gt;s;
+    string s;cin>>s;
     int n=stoi(s);
     vi v=getDigits(n);
     int x=min_val(v);
     bool ok =true;
     int cnt=0;
     int y=max_val(v);
-    for (int i = v.size(); i &gt;= 0; i--)
+    for (int i = v.size(); i >= 0; i--)
     {
         int first=0,last=n-1;
-        while(first&lt;last){
+        while(first<last){
             if(v[first]!=x){
-                first&#43;&#43;;
+                first++;
                 ok=false;
             }
-            if(v[last]!=x&#43;1){
+            if(v[last]!=x+1){
                 last--;
                 ok=false;
             }
@@ -90,45 +90,45 @@ void solve() {
                 break;
             }
         }
-        cnt&#43;=(last-first);
-        x&#43;&#43;;
+        cnt+=(last-first);
+        x++;
         if(x==y){
             break;
         }
     }
-    cout&lt;&lt;cnt&lt;&lt;endl;
+    cout<<cnt<<endl;
 }
 
 void solve_1(){
-    string v;cin&gt;&gt;v;
+    string v;cin>>v;
     int n=v.size();
-    vector&lt;pair&lt;int,int&gt;&gt; blck;
-    for (int i = 0; i &lt; sz(v);)
+    vector<pair<int,int>> blck;
+    for (int i = 0; i < sz(v);)
     {   
         int j=i;
-        while(j&lt;n &amp;&amp; v[j]==v[i]){
-            j&#43;&#43;;
+        while(j<n && v[j]==v[i]){
+            j++;
         }
         int cnter=j-i;
-        blck.pb({v[i]-&#39;0&#39;,cnter});
+        blck.pb({v[i]-'0',cnter});
         i=j;
     }
 
     int ans=0;
-    for (int i = 0; i&#43;1 &lt; blck.size(); i&#43;&#43;)
+    for (int i = 0; i+1 < blck.size(); i++)
     {
         int fix=blck[i].first;
-        int lust=blck[i&#43;1].first;
-        if(lust==fix&#43;1){
-            ans&#43;=min(blck[i].second,blck[i&#43;1].second);
+        int lust=blck[i+1].first;
+        if(lust==fix+1){
+            ans+=min(blck[i].second,blck[i+1].second);
         }
     }
-    cout&lt;&lt;ans&lt;&lt;endl;
+    cout<<ans<<endl;
 }
 // Testcase function
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

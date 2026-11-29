@@ -1,42 +1,42 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 #define ll long long
-typedef vector&lt;int&gt; vi;
-typedef vector&lt;vector&lt;int&gt;&gt; vii;
-typedef pair&lt;int,int&gt; pi;
+typedef vector<int> vi;
+typedef vector<vector<int>> vii;
+typedef pair<int,int> pi;
 #define all(x) (x).begin(), (x).end()
 #define sz(x) (int)((x).size())
 #define f first
 #define s second
 #define pb push_back
-#define fp(a,b) for (int i = a; i &lt; b; &#43;&#43;i)
-#define fn(a,b) for (int i = a; i &gt; b; --i)
+#define fp(a,b) for (int i = a; i < b; ++i)
+#define fn(a,b) for (int i = a; i > b; --i)
 #define sum_all(x) accumulate((x).begin(), (x).end(), 0LL)
  
- int paln(int n,vector&lt;string&gt; &amp;v){
+ int paln(int n,vector<string> &v){
     
-    for (int i = 0; i &lt; n; i&#43;&#43;)
+    for (int i = 0; i < n; i++)
     {
-        v.push_back(&#34;-&#34;);
+        v.push_back("-");
     }
     return 0;
     
  }
  
 void solve() {
-    int n;cin&gt;&gt;n;
-    vector&lt;string&gt; v;
+    int n;cin>>n;
+    vector<string> v;
     int mid=n/2;
     if(n%2==0){
         paln(n,v);
-        v[mid]=&#34;=&#34;;
-        v[mid-1]=&#34;=&#34;;
+        v[mid]="=";
+        v[mid-1]="=";
     }else{
         paln(n,v);
-        v[mid]=&#34;=&#34;;
+        v[mid]="=";
     }
     for(string i:v){
-        cout&lt;&lt;i;
+        cout<<i;
     }
     
     

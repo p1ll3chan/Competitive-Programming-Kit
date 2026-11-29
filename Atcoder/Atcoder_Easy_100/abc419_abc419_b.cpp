@@ -1,4 +1,4 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 // Macros
@@ -8,33 +8,33 @@ using namespace std;
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vi vector<int>
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;YES&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;NO&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
 
 // Debugging
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
 
 // Input macros
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
 
 // Output macros
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
 
 // Matrix Macros
-#define create2D(v, n, m) vector&lt;vector&lt;int&gt;&gt; v(n, vector&lt;int&gt;(m))
-#define create3D(v, n, m, k) vector&lt;vector&lt;vector&lt;int&gt;&gt;&gt; v(n, vector&lt;vector&lt;int&gt;&gt;(m, vector&lt;int&gt;(k)))
+#define create2D(v, n, m) vector<vector<int>> v(n, vector<int>(m))
+#define create3D(v, n, m, k) vector<vector<vector<int>>> v(n, vector<vector<int>>(m, vector<int>(k)))
 
 // Utility Functions
 ll sumN(int n) {
-    return 1LL * n * (n &#43; 1) / 2;
+    return 1LL * n * (n + 1) / 2;
 }
 
 int getMax(int high, int sum) {
@@ -45,10 +45,10 @@ int cyclicDiff(char a, char b) {
     return min(abs(a - b), 26 - abs(a - b));
 }
 
-void simulate(vector&lt;int&gt;&amp; v, int a1, int a2, int d[]) {
+void simulate(vector<int>& v, int a1, int a2, int d[]) {
     int amt = min(v[a1], d[a2] - v[a2]);
     v[a1] -= amt;
-    v[a2] &#43;= amt;
+    v[a2] += amt;
 }
 
 int gcd(int a, int b) {
@@ -60,52 +60,52 @@ int gcd(int a, int b) {
     return a;
 }
 
-void countDigits(int n, vector&lt;int&gt;&amp; count) {
-    while (n &gt; 0) {
-        count[n % 10]&#43;&#43;;
+void countDigits(int n, vector<int>& count) {
+    while (n > 0) {
+        count[n % 10]++;
         n /= 10;
     }
 }
 
-int countUnique(vector&lt;int&gt;&amp; v, int n) {
-    vector&lt;int&gt; freq(n &#43; 1, 0);
-    for (int i = 0; i &lt; n; i&#43;&#43;)
-        freq[v[i]]&#43;&#43;;
+int countUnique(vector<int>& v, int n) {
+    vector<int> freq(n + 1, 0);
+    for (int i = 0; i < n; i++)
+        freq[v[i]]++;
     int x = 0;
-    for (int i = 0; i &lt;= n; i&#43;&#43;)
-        x &#43;= freq[i] / 2;
+    for (int i = 0; i <= n; i++)
+        x += freq[i] / 2;
     return x;
 }
 
-vector&lt;int&gt; prefixSum(const vector&lt;int&gt;&amp; v) {
+vector<int> prefixSum(const vector<int>& v) {
     int n = v.size();
-    vector&lt;int&gt; psum(n);
+    vector<int> psum(n);
     psum[0] = v[0];
-    for (int i = 1; i &lt; n; i&#43;&#43;)
-        psum[i] = psum[i - 1] &#43; v[i];
+    for (int i = 1; i < n; i++)
+        psum[i] = psum[i - 1] + v[i];
     return psum;
 }
 
-void permute(int index, string &amp;s, vector&lt;string&gt; &amp;ans) {
+void permute(int index, string &s, vector<string> &ans) {
     if (index == s.size()) {
         ans.pb(s);
         return;
     }
-    for (int i = index; i &lt; s.size(); i&#43;&#43;) {
+    for (int i = index; i < s.size(); i++) {
         swap(s[index], s[i]);
-        permute(index &#43; 1, s, ans);
+        permute(index + 1, s, ans);
         swap(s[index], s[i]);
     }
 }
 
-void permute(int index, vector&lt;int&gt; &amp;nums, vector&lt;vector&lt;int&gt;&gt; &amp;ans) {
+void permute(int index, vector<int> &nums, vector<vector<int>> &ans) {
     if (index == nums.size()) {
         ans.push_back(nums);
         return;
     }
-    for (int i = index; i &lt; nums.size(); &#43;&#43;i) {
+    for (int i = index; i < nums.size(); ++i) {
         bool shouldSwap = true;
-        for (int j = index; j &lt; i; &#43;&#43;j) {
+        for (int j = index; j < i; ++j) {
             if (nums[j] == nums[i]) {
                 shouldSwap = false;
                 break;
@@ -113,24 +113,24 @@ void permute(int index, vector&lt;int&gt; &amp;nums, vector&lt;vector&lt;int&gt;
         }
         if (!shouldSwap) continue;
         swap(nums[index], nums[i]);
-        permute(index &#43; 1, nums, ans);
+        permute(index + 1, nums, ans);
         swap(nums[index], nums[i]);
     }
 }
 
-int binarySearch(vector&lt;int&gt;&amp; a, int b) {
+int binarySearch(vector<int>& a, int b) {
     int lo = 0, hi = a.size();
-    while (lo &lt; hi) {
-        int mid = lo &#43; (hi - lo) / 2;
-        if (a[mid] &lt;= b)
-            lo = mid &#43; 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] <= b)
+            lo = mid + 1;
         else
             hi = mid;
     }
     return lo;
 }
 
-int countOccurrence(vector&lt;int&gt;&amp; v, int x) {
+int countOccurrence(vector<int>& v, int x) {
     return upper_bound(all(v), x) - lower_bound(all(v), x);
 }
 
@@ -140,18 +140,18 @@ int F(int x) {
 }
 
 int P(int x, int y) {
-    if (y &gt; x) return 0;
+    if (y > x) return 0;
     return F(x) / F(x - y);
 }
 
 int C(int x, int y) {
-    if (y &gt; x) return 0;
+    if (y > x) return 0;
     return F(x) / (F(y) * F(x - y));
 }
 
-vector&lt;int&gt; intToVector(int num) {
-    vector&lt;int&gt; v;
-    while (num &gt; 0) {
+vector<int> intToVector(int num) {
+    vector<int> v;
+    while (num > 0) {
         v.pb(num % 10);
         num /= 10;
     }
@@ -159,49 +159,49 @@ vector&lt;int&gt; intToVector(int num) {
     return v;
 }
 
-int vectorToInt(const vector&lt;int&gt;&amp; v) {
+int vectorToInt(const vector<int>& v) {
     int result = 0;
-    for (int i = 0; i &lt; v.size(); i&#43;&#43;) {
-        result = result * 10 &#43; v[i];
+    for (int i = 0; i < v.size(); i++) {
+        result = result * 10 + v[i];
     }
     return result;
 }
 
-vector&lt;int&gt; getDigits(int n) {
-    vector&lt;int&gt; digits;
+vector<int> getDigits(int n) {
+    vector<int> digits;
     string s = to_string(n);
     for (char c : s)
-        digits.pb(c - &#39;0&#39;);
+        digits.pb(c - '0');
     return digits;
 }
 
-vector&lt;string&gt; getStrings(const string&amp; v) {
-    vector&lt;string&gt; result;
-    for (int i = 0; i &lt; v.size(); &#43;&#43;i) {
+vector<string> getStrings(const string& v) {
+    vector<string> result;
+    for (int i = 0; i < v.size(); ++i) {
         result.pb(string(1, v[i]));
     }
     return result;
 }
 
 bool power_2(int n) {
-    return n &amp;&amp; !(n &amp; (n - 1));
+    return n && !(n & (n - 1));
 }
 
-int findMEX(const vector&lt;int&gt;&amp; v) {
-    unordered_set&lt;int&gt; seen;
+int findMEX(const vector<int>& v) {
+    unordered_set<int> seen;
     for (int num : v)
-        if (num &gt;= 0) seen.insert(num);
+        if (num >= 0) seen.insert(num);
     int mex = 0;
-    while (seen.count(mex)) &#43;&#43;mex;
+    while (seen.count(mex)) ++mex;
     return mex;
 }
 
-int mostFrequentElement(vector&lt;int&gt;&amp; v) {
-    unordered_map&lt;int, int&gt; freq;
-    for (int num : v) freq[num]&#43;&#43;;
+int mostFrequentElement(vector<int>& v) {
+    unordered_map<int, int> freq;
+    for (int num : v) freq[num]++;
     int maxCount = 0, mostFrequent = v[0];
-    for (auto&amp; [num, cnt] : freq) {
-        if (cnt &gt; maxCount) {
+    for (auto& [num, cnt] : freq) {
+        if (cnt > maxCount) {
             maxCount = cnt;
             mostFrequent = num;
         }
@@ -209,13 +209,13 @@ int mostFrequentElement(vector&lt;int&gt;&amp; v) {
     return mostFrequent;
 }
 
-string mostFrequentString(vector&lt;string&gt;&amp; v) {
-    unordered_map&lt;string, int&gt; freq;
-    for (string&amp; s : v) freq[s]&#43;&#43;;
+string mostFrequentString(vector<string>& v) {
+    unordered_map<string, int> freq;
+    for (string& s : v) freq[s]++;
     int maxCount = 0;
     string mostFrequent;
-    for (auto&amp; [str, cnt] : freq) {
-        if (cnt &gt; maxCount) {
+    for (auto& [str, cnt] : freq) {
+        if (cnt > maxCount) {
             maxCount = cnt;
             mostFrequent = str;
         }
@@ -223,46 +223,46 @@ string mostFrequentString(vector&lt;string&gt;&amp; v) {
     return mostFrequent;
 }
 
-bool allEqual(const vector&lt;int&gt;&amp; v) {
-    for (int i = 1; i &lt; v.size(); i&#43;&#43;) {
+bool allEqual(const vector<int>& v) {
+    for (int i = 1; i < v.size(); i++) {
         if (v[i] != v[0]) return false;
     }
     return true;
 }
 
-int sum_all(vi &amp;v) {
+int sum_all(vi &v) {
     return accumulate(all(v), 0);
 }
 
-int max(const vector&lt;int&gt;&amp; v) {
+int max(const vector<int>& v) {
     return *max_element(all(v));
 }
 
-int min(const vector&lt;int&gt;&amp; v) {
+int min(const vector<int>& v) {
     return *min_element(all(v));
 }
 
-string oddEven(int i, const string &amp;s1, const string &amp;s2) {
-    return (i &amp; 1) ? s1 : s2;
+string oddEven(int i, const string &s1, const string &s2) {
+    return (i & 1) ? s1 : s2;
 }
 
-vi merge_2(const vi &amp;a, const vi &amp;b) {
+vi merge_2(const vi &a, const vi &b) {
     vi v = a;
     v.insert(v.end(), all(b));
     return v;
 }
-vector&lt;int&gt; v;
+vector<int> v;
 // Solve function
 void solve() {
-    int n;cin&gt;&gt;n;
+    int n;cin>>n;
     
     if(n==1){
-        int x;cin&gt;&gt;x;
+        int x;cin>>x;
         v.pb(x);
         sort(all(v));
     }
     else if(n==2){
-        cout&lt;&lt;v[0]&lt;&lt;endl;
+        cout<<v[0]<<endl;
         v.erase(v.begin());
     }
 }
@@ -270,7 +270,7 @@ void solve() {
 // Testcase function
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

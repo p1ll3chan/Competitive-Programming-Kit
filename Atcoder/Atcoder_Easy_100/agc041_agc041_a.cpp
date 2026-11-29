@@ -1,19 +1,19 @@
-#include&lt;bits/stdc&#43;&#43;.h&gt;
+#include<bits/stdc++.h>
 using namespace std;
 #define int long long
-#define debug(x) cout&lt;&lt;#x&lt;&lt;&#34; = &#34;&lt;&lt;(x)&lt;&lt;endl;
+#define debug(x) cout<<#x<<" = "<<(x)<<endl;
 void solve(){
-    int n,a,b;cin&gt;&gt;n&gt;&gt;a&gt;&gt;b;
+    int n,a,b;cin>>n>>a>>b;
     if((a%2) == (b%2)){
-        cout&lt;&lt;(b-a)/2&lt;&lt;endl;
+        cout<<(b-a)/2<<endl;
     }else{
         int min_x=min(a-1,n-b);
-        cout&lt;&lt;min_x&#43;1&#43;((b-a-1)/2)&lt;&lt;endl;
+        cout<<min_x+1+((b-a-1)/2)<<endl;
     }
 }
 
 void test(){
-    int t;cin&gt;&gt;t;
+    int t;cin>>t;
     while(t--){
         solve();
     }

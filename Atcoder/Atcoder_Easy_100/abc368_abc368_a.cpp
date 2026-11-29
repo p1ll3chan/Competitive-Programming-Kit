@@ -1,29 +1,29 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
     int N, K;
-    cin &gt;&gt; N &gt;&gt; K;
+    cin >> N >> K;
     
-    vector&lt;int&gt; cards(N);
-    for (int i = 0; i &lt; N; i&#43;&#43;) {
-        cin &gt;&gt; cards[i];
+    vector<int> cards(N);
+    for (int i = 0; i < N; i++) {
+        cin >> cards[i];
     }
     
-    vector&lt;int&gt; result;
+    vector<int> result;
     
-    for (int i = N - K; i &lt; N; i&#43;&#43;) {
+    for (int i = N - K; i < N; i++) {
         result.push_back(cards[i]);
     }
 
-    for (int i = 0; i &lt; N - K; i&#43;&#43;) {
+    for (int i = 0; i < N - K; i++) {
         result.push_back(cards[i]);
     }
     
     for (int card : result) {
-        cout &lt;&lt; card &lt;&lt; &#34; &#34;;
+        cout << card << " ";
     }
-    cout &lt;&lt; endl;
+    cout << endl;
     
     return 0;
 }

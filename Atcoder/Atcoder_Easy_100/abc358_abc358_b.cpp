@@ -1,25 +1,25 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 #define ll long long
-typedef vector&lt;int&gt; vi;
-typedef pair&lt;int,int&gt; pi;
+typedef vector<int> vi;
+typedef pair<int,int> pi;
 #define f first
 #define s second
 #define pb push_back
-#define r(i, a, b) for (int i = a; i &lt; b; &#43;&#43;i)
+#define r(i, a, b) for (int i = a; i < b; ++i)
 
 
 
 int main()
 {
     int n,a;
-    cin&gt;&gt;n&gt;&gt;a;
+    cin>>n>>a;
     int pre=0;
     r(i,0,n){
         int t;
-        cin&gt;&gt;t;;
-        int man=max(pre,t)&#43;a;;
-        cout&lt;&lt;man&lt;&lt;&#34;\n&#34;;
+        cin>>t;;
+        int man=max(pre,t)+a;;
+        cout<<man<<"\n";
         pre=man;
     }
 
