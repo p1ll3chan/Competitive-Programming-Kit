@@ -1,4 +1,4 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
@@ -6,30 +6,30 @@ using namespace std;
 #define sz(x) (int)((x).size())
 
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 
 
-vector&lt;string&gt; getStrings(const string&amp; v) { vector&lt;string&gt; result; for (int i = 0; i &lt; (int)v.size(); &#43;&#43;i) { result.push_back(string(1, v[i])); } return result; }
+vector<string> getStrings(const string& v) { vector<string> result; for (int i = 0; i < (int)v.size(); ++i) { result.push_back(string(1, v[i])); } return result; }
 
 
 void solve() {
-    int n,l,r;cin &gt;&gt; n &gt;&gt; l &gt;&gt; r;
-    string s;cin&gt;&gt; s;
+    int n,l,r;cin >> n >> l >> r;
+    string s;cin>> s;
     //int cnt=0;
-    //vector&lt;string&gt; v=getStrings(s);
-    for (int i = l-1; i &lt; r; i&#43;&#43;)
+    //vector<string> v=getStrings(s);
+    for (int i = l-1; i < r; i++)
     {
-        if (s[i] == &#39;x&#39;) {
-            cout &lt;&lt; &#34;No&#34; &lt;&lt; endl;
+        if (s[i] == 'x') {
+            cout << "No" << endl;
             return;
         }
     }
-    cout &lt;&lt; &#34;Yes&#34; &lt;&lt; endl;
+    cout << "Yes" << endl;
 }
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

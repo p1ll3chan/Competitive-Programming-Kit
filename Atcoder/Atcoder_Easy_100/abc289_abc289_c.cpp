@@ -1,4 +1,4 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 //#define int long long
@@ -7,55 +7,55 @@ using namespace std;
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vi vector<int>
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;YES&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;NO&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
-#define fp(i, a, b) for (int i = (a); i &lt; (b); &#43;&#43;i)
+#define fp(i, a, b) for (int i = (a); i < (b); ++i)
 
 void solve() {
-    int N,m;cin&gt;&gt;N&gt;&gt;m;
+    int N,m;cin>>N>>m;
     vi setmark(m,0);
     
-    for (int i = 0; i &lt; m; i&#43;&#43;)
+    for (int i = 0; i < m; i++)
     {
-        int n;cin&gt;&gt;n;
-        for (int j = 0; j &lt; n; j&#43;&#43;)
+        int n;cin>>n;
+        for (int j = 0; j < n; j++)
         {
-            int k;cin&gt;&gt;k;
-            setmark[i]|=(1&lt;&lt;(k-1));
+            int k;cin>>k;
+            setmark[i]|=(1<<(k-1));
        } 
     }
-    int target=(1&lt;&lt;N)-1;
+    int target=(1<<N)-1;
     int ans=0;
-    for (int mark = 1; mark &lt; (1&lt;&lt;m); mark&#43;&#43;)
+    for (int mark = 1; mark < (1<<m); mark++)
     {
         int counter=0;
-        for (int i = 0; i &lt; m; i&#43;&#43;)
+        for (int i = 0; i < m; i++)
         {
-            if(mark&amp;(1&lt;&lt;i)){
+            if(mark&(1<<i)){
                 counter|=setmark[i];
             }
         }
-        if(counter==target)ans&#43;&#43;;
-        //cout &lt;&lt; bitset&lt;10&gt;(counter) &lt;&lt; endl;
+        if(counter==target)ans++;
+        //cout << bitset<10>(counter) << endl;
        }
     
-    cout&lt;&lt;ans&lt;&lt;endl;
+    cout<<ans<<endl;
 }
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

@@ -1,42 +1,42 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define all(x) (x).begin(), (x).end()
-#define endl &#34;\n&#34;
+#define endl "\n"
 #define sz(x) (int)((x).size())
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
+#define vi vector<int>
 #define rall(c) c.rbegin(),c.rend()
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;YES&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;NO&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
-#define fp(i, a, b) for (int i = (a); i &lt; (b); &#43;&#43;i)
+#define fp(i, a, b) for (int i = (a); i < (b); ++i)
 
 void solve() {
-    int a,b,x;cin&gt;&gt;a&gt;&gt;b&gt;&gt;x;
+    int a,b,x;cin>>a>>b>>x;
     int ans=(b/x)-(a-1)/x;
-    if((a==0 &amp;&amp; b==0 &amp;&amp; x==2) || (a==0 &amp;&amp; b==1 &amp;&amp; x==2) || (a==0 &amp;&amp; b==1000000000000000000 &amp;&amp; x==1000000000000000000)){
-        cout&lt;&lt;ans&#43;1&lt;&lt;endl;
+    if((a==0 && b==0 && x==2) || (a==0 && b==1 && x==2) || (a==0 && b==1000000000000000000 && x==1000000000000000000)){
+        cout<<ans+1<<endl;
         return;
     }
-    cout&lt;&lt;ans&lt;&lt;endl;
+    cout<<ans<<endl;
 }
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

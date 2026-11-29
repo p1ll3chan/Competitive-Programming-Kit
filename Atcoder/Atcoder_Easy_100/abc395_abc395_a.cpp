@@ -1,44 +1,44 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 #define ll long long
-typedef vector&lt;int&gt; vi;
-typedef vector&lt;vector&lt;int&gt;&gt; vii;
-typedef pair&lt;int,int&gt; pi;
+typedef vector<int> vi;
+typedef vector<vector<int>> vii;
+typedef pair<int,int> pi;
 #define all(x) (x).begin(), (x).end()
 #define sz(x) (int)((x).size())
 #define f first
 #define s second
 #define pb push_back
-#define fp(a,b) for (int i = a; i &lt; b; &#43;&#43;i)
-#define fn(a,b) for (int i = a; i &lt; b; --i)
+#define fp(a,b) for (int i = a; i < b; ++i)
+#define fn(a,b) for (int i = a; i < b; --i)
 
 void solve() {
-    int n;cin&gt;&gt;n;
+    int n;cin>>n;
     vi v(n);
     int cnt=0;
-    for (int i = 0; i &lt; n; i&#43;&#43;)
+    for (int i = 0; i < n; i++)
     {
-        cin&gt;&gt;v[i];
+        cin>>v[i];
     }
-    for (int i = 0; i &lt; n-1; i&#43;&#43;)
+    for (int i = 0; i < n-1; i++)
     {
-        if(v[i]&lt;v[i&#43;1]){
-            cnt&#43;&#43;;
+        if(v[i]<v[i+1]){
+            cnt++;
         }
     }
     if(cnt==n-1){
-        cout&lt;&lt;&#34;Yes&#34;&lt;&lt;endl;
+        cout<<"Yes"<<endl;
         return;
     }
-    cout&lt;&lt;&#34;No&#34;&lt;&lt;endl;
+    cout<<"No"<<endl;
 
     
 }
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) {
         solve();
     }

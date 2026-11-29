@@ -1,76 +1,76 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define all(x) (x).begin(), (x).end()
-#define endl &#34;\n&#34;
+#define endl "\n"
 #define sz(x) (int)((x).size())
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
+#define vi vector<int>
 #define rall(c) c.rbegin(),c.rend()
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;Yes&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;No&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define YES cout << "Yes" << endl
+#define NO cout << "No" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
-#define fp(i, a, b) for (int i = (a); i &lt; (b); &#43;&#43;i)
+#define fp(i, a, b) for (int i = (a); i < (b); ++i)
 
 void solve() {
-    int n,m;cin&gt;&gt;n&gt;&gt;m;
-    vector&lt;pair&lt;int,int&gt;&gt; ab(n);
-    for(auto &amp;i:ab){
-        cin&gt;&gt;i.first&gt;&gt;i.second;
+    int n,m;cin>>n>>m;
+    vector<pair<int,int>> ab(n);
+    for(auto &i:ab){
+        cin>>i.first>>i.second;
     }
-    vector&lt;pair&lt;int,int&gt;&gt; cd(m);
-    for(auto &amp;i:cd){
-        cin&gt;&gt;i.first&gt;&gt;i.second;
+    vector<pair<int,int>> cd(m);
+    for(auto &i:cd){
+        cin>>i.first>>i.second;
     }
-    for (int i = 0; i &lt; n; i&#43;&#43;)
+    for (int i = 0; i < n; i++)
     {
         int minx=INT_MAX;
         int idx=INT_MAX;
         int a=ab[i].first;
         int b=ab[i].second;
-        for (int j = 0; j &lt; m; j&#43;&#43;)
+        for (int j = 0; j < m; j++)
         {
             
             int c=cd[j].first;
             int d=cd[j].second;
-            int cal=abs(a-c)&#43;abs(b-d);
-            if(cal&lt;minx){
+            int cal=abs(a-c)+abs(b-d);
+            if(cal<minx){
                 minx=cal;
-                idx=j&#43;1;
+                idx=j+1;
             }
 
         }
-        cout&lt;&lt;idx&lt;&lt;endl;
+        cout<<idx<<endl;
     }
 
     
     
     
     // for(auto i:ab){
-    //     cout&lt;&lt;i.first&lt;&lt;i.second&lt;&lt;endl;
+    //     cout<<i.first<<i.second<<endl;
     // }
     
     // for(auto i:cd){
-    //     cout&lt;&lt;i.first&lt;&lt;i.second&lt;&lt;endl;
+    //     cout<<i.first<<i.second<<endl;
     // }
     
 }
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

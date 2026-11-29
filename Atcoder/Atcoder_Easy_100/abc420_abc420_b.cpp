@@ -1,4 +1,4 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 // Macros
@@ -8,44 +8,44 @@ using namespace std;
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vi vector<int>
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;YES&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;NO&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
+#define YES cout << "YES" << endl
+#define NO cout << "NO" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
 
 // Debugging
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
 
 // Input macros
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
 
 // Output macros
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
 
 // Matrix Macros
-#define create2D(v, n, m) vector&lt;vector&lt;int&gt;&gt; v(n, vector&lt;int&gt;(m))
-#define create3D(v, n, m, k) vector&lt;vector&lt;vector&lt;int&gt;&gt;&gt; v(n, vector&lt;vector&lt;int&gt;&gt;(m, vector&lt;int&gt;(k)))
+#define create2D(v, n, m) vector<vector<int>> v(n, vector<int>(m))
+#define create3D(v, n, m, k) vector<vector<vector<int>>> v(n, vector<vector<int>>(m, vector<int>(k)))
 
 
-int max_x(const vector&lt;int&gt;&amp; v) {
+int max_x(const vector<int>& v) {
     return *max_element(all(v));
 }
 
-int min(const vector&lt;int&gt;&amp; v) {
+int min(const vector<int>& v) {
     return *min_element(all(v));
 }
 
-string oddEven(int i, const string &amp;s1, const string &amp;s2) {
-    return (i &amp; 1) ? s1 : s2;
+string oddEven(int i, const string &s1, const string &s2) {
+    return (i & 1) ? s1 : s2;
 }
 
-vi merge_2(const vi &amp;a, const vi &amp;b) {
+vi merge_2(const vi &a, const vi &b) {
     vi v = a;
     v.insert(v.end(), all(b));
     return v;
@@ -53,50 +53,50 @@ vi merge_2(const vi &amp;a, const vi &amp;b) {
 
 // Solve function
 void solve() {
-    int n,m;cin&gt;&gt;n&gt;&gt;m;
-    vector&lt;string&gt; s(n);
-    for(auto &amp;i:s){
-        cin&gt;&gt;i;
+    int n,m;cin>>n>>m;
+    vector<string> s(n);
+    for(auto &i:s){
+        cin>>i;
     }
-    //y=1 &amp; x=0
+    //y=1 & x=0
     vi v(n,0);
-    for (int i = 0; i &lt; m; i&#43;&#43;)
+    for (int i = 0; i < m; i++)
     {
         int y=0;
-        for (int j = 0; j &lt; n; j&#43;&#43;)
+        for (int j = 0; j < n; j++)
         {
-            if(s[j][i]==&#39;1&#39;) y&#43;&#43;;
+            if(s[j][i]=='1') y++;
         }
         int x=n-y;
 
-        for (int j = 0; j &lt; n; j&#43;&#43;)
+        for (int j = 0; j < n; j++)
         {
-            if(s[j][i]==&#39;1&#39;){
-                if(x&gt;y) v[j]&#43;&#43;;
+            if(s[j][i]=='1'){
+                if(x>y) v[j]++;
             }else{
-                if(y&gt;x) v[j]&#43;&#43;;
+                if(y>x) v[j]++;
             }
         }
         
     }
     int maxx=max_x(v);
     bool pot=false;
-    for (int i = 0; i &lt; n; i&#43;&#43;)
+    for (int i = 0; i < n; i++)
     {
         if(v[i]==maxx){
-        if(pot) cout&lt;&lt;&#34; &#34;;
-        cout&lt;&lt;i&#43;1;
+        if(pot) cout<<" ";
+        cout<<i+1;
         pot=true;
         }
     }
-    cout&lt;&lt;&#34;\n&#34;;
+    cout<<"\n";
     
 }
 
 // Testcase function
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

@@ -1,53 +1,53 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 #define int long long
 #define all(x) (x).begin(), (x).end()
-#define endl &#34;\n&#34;
+#define endl "\n"
 #define sz(x) (int)((x).size())
 #define f first
 #define s second
 #define pb push_back
-#define vi vector&lt;int&gt;
+#define vi vector<int>
 #define rall(c) c.rbegin(),c.rend()
-#define vii vector&lt;vector&lt;int&gt;&gt;
-#define pii pair&lt;int, int&gt;
+#define vii vector<vector<int>>
+#define pii pair<int, int>
 #define fastio() ios::sync_with_stdio(0); cin.tie(0); cout.tie(0)
-#define YES cout &lt;&lt; &#34;Yes&#34; &lt;&lt; endl
-#define NO cout &lt;&lt; &#34;No&#34; &lt;&lt; endl
-#define YESNO(x) cout &lt;&lt; ((x) ? &#34;YES&#34; : &#34;NO&#34;) &lt;&lt; endl
-#define debug(x) cerr &lt;&lt; #x &lt;&lt; &#34; = &#34; &lt;&lt; (x) &lt;&lt; endl;
-#define debugArr(arr) for (auto v : arr) cerr &lt;&lt; v &lt;&lt; &#34; &#34;; cerr &lt;&lt; endl;
-#define readVec(v, n) for (int i = 0; i &lt; n; &#43;&#43;i) cin &gt;&gt; v[i];
-#define readMatrix(mat, n, m) for (int i = 0; i &lt; n; &#43;&#43;i) for (int j = 0; j &lt; m; &#43;&#43;j) cin &gt;&gt; mat[i][j];
-#define printVec(v) for (auto x : v) cout &lt;&lt; x &lt;&lt; &#34; &#34;; cout &lt;&lt; endl;
+#define YES cout << "Yes" << endl
+#define NO cout << "No" << endl
+#define YESNO(x) cout << ((x) ? "YES" : "NO") << endl
+#define debug(x) cerr << #x << " = " << (x) << endl;
+#define debugArr(arr) for (auto v : arr) cerr << v << " "; cerr << endl;
+#define readVec(v, n) for (int i = 0; i < n; ++i) cin >> v[i];
+#define readMatrix(mat, n, m) for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) cin >> mat[i][j];
+#define printVec(v) for (auto x : v) cout << x << " "; cout << endl;
 #define printMatrix(mat) for (auto r : mat) { printVec(r); }
-#define fp(i, a, b) for (int i = (a); i &lt; (b); &#43;&#43;i)
+#define fp(i, a, b) for (int i = (a); i < (b); ++i)
 
 void solve() {
-    int n,m;cin&gt;&gt;n&gt;&gt;m;
-    for (int i = 0; i &lt;= n; i&#43;&#43;)
+    int n,m;cin>>n>>m;
+    for (int i = 0; i <= n; i++)
     {
-        for (int j = 0; j &lt;= n; j&#43;&#43;)
+        for (int j = 0; j <= n; j++)
         {
             int c=n-i-j;
-            // if(n-i-j==(m-(10000*i&#43;5000*j))/1000 &amp;&amp; n-i-j &gt; 0 &amp;&amp; i &gt; 0 &amp;&amp; j &gt; 0){
-            //     cout&lt;&lt;i&lt;&lt;&#34; &#34;&lt;&lt;j&lt;&lt;&#34; &#34;&lt;&lt;n-i-j&lt;&lt;endl;
+            // if(n-i-j==(m-(10000*i+5000*j))/1000 && n-i-j > 0 && i > 0 && j > 0){
+            //     cout<<i<<" "<<j<<" "<<n-i-j<<endl;
             //     return;
             // }
-            if(10000*i&#43;5000*j&#43;1000*c == m  &amp;&amp; c&gt;=0){
-                cout&lt;&lt;i&lt;&lt;&#34; &#34;&lt;&lt;j&lt;&lt;&#34; &#34;&lt;&lt;c&lt;&lt;endl;
+            if(10000*i+5000*j+1000*c == m  && c>=0){
+                cout<<i<<" "<<j<<" "<<c<<endl;
                 return;
             }
         }
         
     }
-    cout&lt;&lt;-1&lt;&lt;&#34; &#34;&lt;&lt;-1&lt;&lt;&#34; &#34;&lt;&lt;-1&lt;&lt;endl;
+    cout<<-1<<" "<<-1<<" "<<-1<<endl;
 }
 
 void test() {
     int t;
-    cin &gt;&gt; t;
+    cin >> t;
     while (t--) solve();
 }
 

@@ -1,11 +1,11 @@
-#include&lt;bits/stdc&#43;&#43;.h&gt;
+#include<bits/stdc++.h>
 using namespace std;
 #define int long long
-#define debug(x) cout&lt;&lt;#x&lt;&lt;&#34; = &#34;&lt;&lt;(x)&lt;&lt;endl;
+#define debug(x) cout<<#x<<" = "<<(x)<<endl;
 void solve(){
-    int n;cin&gt;&gt;n;
+    int n;cin>>n;
     int min_x=LLONG_MAX;
-    for (int i = 1; i*i &lt;= n; i&#43;&#43;)
+    for (int i = 1; i*i <= n; i++)
     {
         if(n%i==0){
             int x=n/i;
@@ -13,20 +13,20 @@ void solve(){
             // debug(i)
             // debug(n/i)
             // debug(min_x)
-            // debug(&#34;=&#34;)
+            // debug("=")
         }
         
         
     }
     int did=n/min_x;
-    int ans=(did-1)&#43;(min_x-1);
-    cout&lt;&lt;ans&lt;&lt;endl;
+    int ans=(did-1)+(min_x-1);
+    cout<<ans<<endl;
     //debug(min_x)
     
 }
 
 void test(){
-    int t;cin&gt;&gt;t;
+    int t;cin>>t;
     while(t--){
         solve();
     }

@@ -1,17 +1,17 @@
-#include &lt;bits/stdc&#43;&#43;.h&gt;
+#include <bits/stdc++.h>
 using namespace std;
 
 #define ll long long
-typedef vector&lt;int&gt; vi;
-typedef vector&lt;vector&lt;int&gt;&gt; vii;
-typedef pair&lt;int,int&gt; pi;
+typedef vector<int> vi;
+typedef vector<vector<int>> vii;
+typedef pair<int,int> pi;
 #define all(x) (x).begin(), (x).end()
 #define sz(x) (int)((x).size())
 #define f first
 #define s second
 #define pb push_back
-#define fp(a,b) for (int i = a; i &lt; b; &#43;&#43;i)
-#define fn(a,b) for (int i = a; i &lt; b; --i)
+#define fp(a,b) for (int i = a; i < b; ++i)
+#define fn(a,b) for (int i = a; i < b; --i)
 
 // Function to solve each test case
 // test case
@@ -20,17 +20,17 @@ typedef pair&lt;int,int&gt; pi;
 // vii v(n, vi(m)); // for n and m integers in 2D
 
 void solve() {
-    int n;cin&gt;&gt;n;
+    int n;cin>>n;
     if(n%2==0){
-        cout&lt;&lt;n/2&lt;&lt;endl;
+        cout<<n/2<<endl;
     }else{
-        cout&lt;&lt;ceil(n/2)&#43;1&lt;&lt;endl;
+        cout<<ceil(n/2)+1<<endl;
     }
 }
 
 void test() {
  int t;
- cin &gt;&gt; t;
+ cin >> t;
  while (t--) {
      solve();
  }
