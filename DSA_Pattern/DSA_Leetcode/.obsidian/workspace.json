@@ -34,9 +34,21 @@
               "icon": "lucide-file",
               "title": "Longest Consecutive Sequence"
             }
+          },
+          {
+            "id": "a85530b6c514f8b9",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.15.1"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.15.1"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -204,7 +216,7 @@
       "bases:Create new base": false
     }
   },
-  "active": "876063bb1fb70e2b",
+  "active": "a85530b6c514f8b9",
   "lastOpenFiles": [
     "Hashing/Longest_Consecutive_Sequence.bin",
     "Hashing/Longest_Consecutive_Sequence.cpp",
